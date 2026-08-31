@@ -4,6 +4,7 @@ import { FeaturedWork } from "./portfolio/FeaturedWork";
 import { Footer } from "./portfolio/Footer";
 import { Hero } from "./portfolio/Hero";
 import { Navigation } from "./portfolio/Navigation";
+import { MobileContactDock } from "./portfolio/MobileContactDock";
 import { PrivateWork } from "./portfolio/PrivateWork";
 import { ProjectArchive } from "./portfolio/ProjectArchive";
 
@@ -22,6 +23,7 @@ export default function Portfolio() {
         <Contact />
         <Footer />
       </div>
+      <MobileContactDock />
     </>
   );
 }

@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowDownRight } from "lucide-react";
+import { ArrowDownRight, Mail } from "lucide-react";
+import { WhatsAppMark } from "./ContactActions";
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
@@ -31,6 +32,25 @@ export function Hero() {
         </h1>
 
         <p>Building full-stack products since 2019, now focused on AI engineering and machine learning.</p>
+
+        <div className="hero-actions" aria-label="Contact Paul">
+          <a className="hero-contact" href="#contact">
+            Start a project
+            <ArrowDownRight aria-hidden="true" />
+          </a>
+          <a className="hero-contact-icon" href="mailto:mvplabx@gmail.com" aria-label="Email MVP Lab X">
+            <Mail aria-hidden="true" />
+          </a>
+          <a
+            className="hero-contact-icon"
+            href="https://wa.me/2348169400427"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Message Paul on WhatsApp"
+          >
+            <WhatsAppMark />
+          </a>
+        </div>
       </motion.div>
 
       <div className="hero-footer">
