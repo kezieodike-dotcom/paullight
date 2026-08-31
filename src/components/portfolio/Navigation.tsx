@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import { Menu, X } from "lucide-react";
+import { shouldShowNavigation } from "./navigationVisibility";
 
 const links = [
   { label: "Work", href: "#work" },
@@ -11,7 +12,16 @@ const links = [
 
 export function Navigation() {
   const [open, setOpen] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
   const reduceMotion = useReducedMotion();
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const previous = scrollY.getPrevious() ?? latest;
+    setScrolled(latest > 20);
+    setVisible((current) => shouldShowNavigation(latest, previous, current));
+  });
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -21,10 +31,15 @@ export function Navigation() {
   }, [open]);
 
   return (
-    <header className="site-nav">
+    <motion.header
+      className={`site-nav${scrolled ? " is-scrolled" : ""}`}
+      initial={false}
+      animate={{ y: open || visible ? 0 : "-110%" }}
+      transition={reduceMotion ? { duration: 0 } : { duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+    >
       <a className="brand-mark" href="#top" aria-label="Paul Light, back to top">
-        <span>PL</span>
-        <i aria-hidden="true" />
+        <span>paullight</span>
+        <i aria-hidden="true">.</i>
       </a>
 
       <nav className="desktop-nav" aria-label="Primary navigation">
@@ -64,6 +79,6 @@ export function Navigation() {
           </motion.nav>
         ) : null}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

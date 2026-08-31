@@ -34,21 +34,18 @@ export function Hero() {
         <p>Building full-stack products since 2019, now focused on AI engineering and machine learning.</p>
 
         <div className="hero-actions" aria-label="Contact Paul">
-          <a className="hero-contact" href="#contact">
-            Start a project
-            <ArrowDownRight aria-hidden="true" />
-          </a>
-          <a className="hero-contact-icon" href="mailto:mvplabx@gmail.com" aria-label="Email MVP Lab X">
+          <a className="hero-contact" href="mailto:mvplabx@gmail.com">
             <Mail aria-hidden="true" />
+            Email
           </a>
           <a
-            className="hero-contact-icon"
+            className="hero-contact hero-contact-whatsapp"
             href="https://wa.me/2348169400427"
             target="_blank"
             rel="noreferrer"
-            aria-label="Message Paul on WhatsApp"
           >
             <WhatsAppMark />
+            WhatsApp
           </a>
         </div>
       </motion.div>

@@ -21,8 +21,6 @@ export function Contact() {
         <a href="https://wa.me/2348169400427" target="_blank" rel="noreferrer">
           <WhatsAppMark /> WhatsApp <ArrowUpRight aria-hidden="true" />
         </a>
-        <a href="https://www.linkedin.com/in/paul-light-/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight aria-hidden="true" /></a>
-        <a href="https://github.com/kezieodike-dotcom" target="_blank" rel="noreferrer">GitHub <ArrowUpRight aria-hidden="true" /></a>
       </div>
     </section>
   );
